@@ -174,11 +174,14 @@ else
 fi
 
 echo "  [3/4] Deploying config records..."
-if sf project deploy start -d LSConfig/lifeSciConfigRecord --json 1>/dev/null 2>/dev/null; then
-  echo -e "  ${GREEN}✓ Config records deployed${NC}"
-else
+sf project deploy start -d LSConfig/lifeSciConfigRecord 2>&1 | tee /tmp/deploy.log 1>/dev/null
+if grep -q "already has an org-level configuration" /tmp/deploy.log; then
+  echo -e "  ${YELLOW}⚠ Config records already exist. Continuing...${NC}"
+elif grep -q "Status: Failed" /tmp/deploy.log; then
   echo -e "  ${RED}✗ Config records deploy failed. Run without --json to see details.${NC}"
   exit 1
+else
+  echo -e "  ${GREEN}✓ Config records deployed${NC}"
 fi
 
 echo "  [4/4] Activating trigger handlers..."
