@@ -49,7 +49,7 @@ Proporciona un pack de metadata de inicio para proyectos de **Salesforce Life Sc
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://bitbucket.org/omegasalesforceteam/lsstarter-config.git LSStarterConfig
+git clone https://bitbucket.org/omegasalesforceteam/lsc-starter-config.git LSStarterConfig
 cd LSStarterConfig
 
 # 2. Instalar dependencias Node
